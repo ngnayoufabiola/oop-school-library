@@ -1,11 +1,9 @@
-
 require_relative 'book'
 require_relative 'person'
 require_relative 'student'
 require_relative 'teacher'
 require_relative 'rental'
 require_relative 'classroom'
-
 class App
   def initialize
     @books = []
@@ -28,13 +26,10 @@ class App
   def create_person
     puts 'Do you want to create a student (1) or a teacher (2)?'
     choice = gets.chomp
-
     print 'Age: '
     age = gets.chomp.to_i
-
     print 'Name: '
     name = gets.chomp
-
     if choice == '1'
       classroom = Classroom.new('Default Classroom')
       person = Student.new(age, classroom, name)
@@ -46,7 +41,6 @@ class App
       puts 'Invalid choice!'
       return
     end
-
     @people << person
     puts "#{person.class} created successfully!"
   end
@@ -54,13 +48,10 @@ class App
   def create_book
     print 'Title: '
     title = gets.chomp
-
     print 'Author: '
     author = gets.chomp
-
     book = Book.new(title, author)
     @books << book
-
     puts 'Book created successfully!'
   end
 
@@ -69,19 +60,14 @@ class App
     @books.each_with_index do |book, index|
       puts "#{index}) Title: \"#{book.title}\", Author: #{book.author}"
     end
-
     book_index = gets.chomp.to_i
-
     puts 'Select a person from the following list by number:'
     @people.each_with_index do |person, index|
       puts "#{index}) [#{person.class}] Name: #{person.name}, ID: #{person.id}"
     end
-
     person_index = gets.chomp.to_i
-
     print 'Date (YYYY-MM-DD): '
     date = gets.chomp
-
     if @books[book_index] && @people[person_index]
       rental = Rental.new(date, @books[book_index], @people[person_index])
       @rentals << rental
@@ -94,9 +80,7 @@ class App
   def list_rentals
     print 'Enter person ID: '
     person_id = gets.chomp.to_i
-
     person = @people.find { |p| p.id == person_id }
-
     if person
       puts 'Rentals:'
       person.rentals.each do |rental|
